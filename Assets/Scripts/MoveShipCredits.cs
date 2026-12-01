@@ -4,63 +4,74 @@ using UnityEngine.SceneManagement;
 
 public class MoveShipCredits : MonoBehaviour
 {
-    public float forwardSpeed, horizontalSpeed;
-    public InputAction moveAction;
+    [Header("Òrbita")]
+    public Vector2 circleCenter = Vector2.zero; // centre del cercle (X, Z)
+    public float circleHeight = 0f;             // altura (Y) del pla de l'òrbita
+    public float circleRadius = 5f;             // radi del cercle
+    public float angularSpeed = 30f;            // graus per segon (negatiu = sentit contrari)
+    public float startAngle = 0f;               // angle inicial en graus
 
-    // Límits del pla XY
-    public Vector2 limitX = new Vector2(-2f, 2f);
-    public Vector2 limitY = new Vector2(-1.5f, 1.5f);
-
-    // Apuntar amb el ratolí
-    public float aimDistance = 10f;    // a quina distància (en Z) davant la nau es troba el punt d'apuntat
-    public float maxAimAngle = 35f;    // gir màxim de la nau respecte l'eix Z
-    public float rotationSpeed = 8f;   // com de ràpid gira cap al ratolí
+    [Header("Apuntar amb el ratolí")]
+    public float maxAimAngle = 35f;     // gir màxim respecte la direcció cap al centre
+    public float rotationSpeed = 8f;    // com de ràpid gira cap al ratolí
 
     private Rigidbody rb;
-    private Camera cam;
+    private float currentAngle;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        cam = Camera.main;
+
+        currentAngle = startAngle;
+
+        // Col·loca la nau directament a la posició inicial de l'òrbita
+        Vector3 startPos = GetOrbitPosition(currentAngle);
+        rb.position = startPos;
+        rb.rotation = Quaternion.LookRotation(GetCenterDirection(startPos), Vector3.up);
     }
 
     void FixedUpdate()
     {
-        // 1) Orientació: mira cap al punt del ratolí
-        Quaternion targetRot = Quaternion.LookRotation(GetAimDirection(), Vector3.up);
+        // 1) Moviment: avança l'angle i calcula la posició al cercle
+        currentAngle += angularSpeed * Time.fixedDeltaTime;
+        Vector3 pos = GetOrbitPosition(currentAngle);
+        rb.MovePosition(pos);
+
+        // 2) Orientació
+        Quaternion targetRot = GetAimRotation(GetCenterDirection(pos));
         Quaternion rot = Quaternion.Slerp(rb.rotation, targetRot, rotationSpeed * Time.fixedDeltaTime);
         rb.MoveRotation(rot);
-
-        // 2) Moviment: endavant en la direcció on apunta la nau,
-        //    fletxes al pla local de la nau (dreta / amunt)
-        Vector2 input = moveAction.ReadValue<Vector2>();
-        Vector3 velocity = rot * Vector3.forward * forwardSpeed;
-        velocity += (rot * Vector3.right * input.x + rot * Vector3.up * input.y) * horizontalSpeed;
-
-        Vector3 pos = rb.position + velocity * Time.fixedDeltaTime;
-        pos.x = Mathf.Clamp(pos.x, limitX.x, limitX.y);
-        pos.y = Mathf.Clamp(pos.y, limitY.x, limitY.y);
-
-        rb.MovePosition(pos);
     }
 
-    // Direcció des de la nau fins al punt de la pantalla on hi ha el ratolí,
-    // projectat en un pla perpendicular a Z situat aimDistance davant la nau.
-    private Vector3 GetAimDirection()
+    // Posició sobre el cercle per a un angle donat (en graus)
+    private Vector3 GetOrbitPosition(float angleDeg)
     {
-        if (cam == null || Mouse.current == null)
-            return Vector3.forward;
+        float a = angleDeg * Mathf.Deg2Rad;
+        return new Vector3(
+            circleCenter.x + Mathf.Cos(a) * circleRadius,
+            circleHeight,
+            circleCenter.y + Mathf.Sin(a) * circleRadius
+        );
+    }
 
-        Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-        Plane aimPlane = new Plane(Vector3.forward, rb.position + Vector3.forward * aimDistance);
-        if (!aimPlane.Raycast(ray, out float dist))
-            return Vector3.forward;
+    // Direcció horitzontal des de la nau cap al centre del cercle
+    private Vector3 GetCenterDirection(Vector3 pos)
+    {
+        Vector3 dir = new Vector3(circleCenter.x - pos.x, 0f, circleCenter.y - pos.z);
+        return dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.forward;
+    }
 
-        Vector3 dir = (ray.GetPoint(dist) - rb.position).normalized;
+    // Rotació desitjada: mira cap al centre i es desvia segons la posició del ratolí a la pantalla
+    private Quaternion GetAimRotation(Vector3 baseForward)
+    {
+        Quaternion baseRot = Quaternion.LookRotation(baseForward, Vector3.up);
+        if (Mouse.current == null) return baseRot;
 
-        // Limita l'angle perquè la nau no giri massa
-        return Vector3.RotateTowards(Vector3.forward, dir, maxAimAngle * Mathf.Deg2Rad, 0f);
+        Vector2 mp = Mouse.current.position.ReadValue();
+        float nx = Mathf.Clamp((mp.x / Screen.width - 0.5f) * 2f, -1f, 1f);
+        float ny = Mathf.Clamp((mp.y / Screen.height - 0.5f) * 2f, -1f, 1f);
+
+        return baseRot * Quaternion.Euler(-ny * maxAimAngle, nx * maxAimAngle, 0f);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -68,13 +79,16 @@ public class MoveShipCredits : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    private void OnEnable()
+    // Dibuixa l'òrbita a l'editor per ajustar-la fàcilment
+    private void OnDrawGizmosSelected()
     {
-        moveAction.Enable();
-    }
-
-    private void OnDisable()
-    {
-        moveAction.Disable();
+        Gizmos.color = Color.cyan;
+        Vector3 prev = GetOrbitPosition(0f);
+        for (int i = 1; i <= 64; i++)
+        {
+            Vector3 next = GetOrbitPosition(i * 360f / 64f);
+            Gizmos.DrawLine(prev, next);
+            prev = next;
+        }
     }
 }
