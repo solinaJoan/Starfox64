@@ -11,12 +11,19 @@ public class MoveShipCredits : MonoBehaviour
     public float angularSpeed = 30f;            // graus per segon (negatiu = sentit contrari)
     public float startAngle = 0f;               // angle inicial en graus
 
+    [Header("Acceleració i durada")]
+    public float duration = 30f;               // durada total dels crèdits (s)
+    public float finalSpeedMultiplier = 80f;   // velocitat final = angularSpeed * això
+    public string menuScene = "Menu";          // escena a la qual es torna
+
     [Header("Apuntar amb el ratolí")]
     public float maxAimAngle = 35f;     // gir màxim respecte la direcció cap al centre
     public float rotationSpeed = 8f;    // com de ràpid gira cap al ratolí
 
     private Rigidbody rb;
     private float currentAngle;
+    private float elapsed;
+    private bool leaving;
 
     void Start()
     {
@@ -32,8 +39,21 @@ public class MoveShipCredits : MonoBehaviour
 
     void FixedUpdate()
     {
-        // 1) Moviment: avança l'angle i calcula la posició al cercle
-        currentAngle += angularSpeed * Time.fixedDeltaTime;
+        // 0) Temps: al cap de 'duration' segons tornem al menú
+        elapsed += Time.fixedDeltaTime;
+        if (elapsed >= duration)
+        {
+            if (!leaving)
+            {
+                leaving = true;
+                SceneManager.LoadScene(menuScene);
+            }
+            return;
+        }
+
+        // 1) Moviment: la velocitat creix exponencialment (x1 a l'inici, x finalSpeedMultiplier al final)
+        float speedMultiplier = Mathf.Pow(finalSpeedMultiplier, elapsed / duration);
+        currentAngle += angularSpeed * speedMultiplier * Time.fixedDeltaTime;
         Vector3 pos = GetOrbitPosition(currentAngle);
         rb.MovePosition(pos);
 
@@ -72,11 +92,6 @@ public class MoveShipCredits : MonoBehaviour
         float ny = Mathf.Clamp((mp.y / Screen.height - 0.5f) * 2f, -1f, 1f);
 
         return baseRot * Quaternion.Euler(-ny * maxAimAngle, nx * maxAimAngle, 0f);
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Dibuixa l'òrbita a l'editor per ajustar-la fàcilment
