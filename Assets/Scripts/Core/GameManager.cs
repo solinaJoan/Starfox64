@@ -20,6 +20,11 @@ namespace RailShooter.Core
 
         private bool sequenceRunning;
 
+        // Tecles de les dreceres 0-3. Es llisten una per una perquè a l'enum Key de l'Input System
+        // les xifres van en l'ordre 1..9, 0 (Digit0 + 1 seria Shift, no Digit1).
+        private static readonly Key[] JumpKeys = { Key.Digit0, Key.Digit1, Key.Digit2, Key.Digit3 };
+        private static readonly Key[] JumpKeysNumpad = { Key.Numpad0, Key.Numpad1, Key.Numpad2, Key.Numpad3 };
+
         private void OnEnable()
         {
             GameEvents.PlayerDied += OnPlayerDied;
@@ -58,7 +63,7 @@ namespace RailShooter.Core
             // Dreceres: 0 = inici, 1-2 = checkpoints, 3 = boss
             for (int i = 0; i <= 3; i++)
             {
-                if (kb[Key.Digit0 + i].wasPressedThisFrame || kb[Key.Numpad0 + i].wasPressedThisFrame)
+                if (kb[JumpKeys[i]].wasPressedThisFrame || kb[JumpKeysNumpad[i]].wasPressedThisFrame)
                 {
                     JumpTo(i);
                     return;
