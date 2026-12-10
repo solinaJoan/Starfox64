@@ -17,6 +17,8 @@ namespace RailShooter.Player
         [SerializeField] private float lookAhead = 25f;
         [SerializeField] private float smoothing = 6f;
         [SerializeField] private float tiltPerUnit = 0.35f;
+        [Tooltip("La càmera no baixa mai per sota d'aquesta altura (no es veu el cel per sota del terra)")]
+        [SerializeField] private float minHeight = 1f;
 
         private CameraShake shake;
         private Vector3 smoothedTarget;
@@ -36,6 +38,7 @@ namespace RailShooter.Player
             smoothedTarget = Vector3.Lerp(smoothedTarget, shipPos, 1f - Mathf.Exp(-smoothing * Time.deltaTime));
 
             Vector3 camPos = baseOffset + new Vector3(smoothedTarget.x * follow, smoothedTarget.y * follow, 0f);
+            camPos.y = Mathf.Max(camPos.y, minHeight);
             Vector3 look = new Vector3(smoothedTarget.x * lookFollow, smoothedTarget.y * lookFollow + 1f, lookAhead);
 
             float lateral = Time.deltaTime > 0f ? (shipPos.x - lastShipPos.x) / Time.deltaTime : 0f;

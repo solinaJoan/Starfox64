@@ -40,6 +40,8 @@ namespace RailShooter.Player
         [SerializeField] private GameObject hitFx;
         [SerializeField] private GameObject smallExplosionFx;
         [SerializeField] private GameObject deathFx;
+        [Tooltip("Altura del terra on s'estavella la nau en morir (no el travessa)")]
+        [SerializeField] private float crashHeight = 0.4f;
 
         public static PlayerShip Instance { get; private set; }
 
@@ -270,6 +272,15 @@ namespace RailShooter.Player
                 t += Time.deltaTime;
                 fall.y -= 9f * Time.deltaTime;
                 transform.localPosition += fall * Time.deltaTime;
+
+                // No travessa el terra: en arribar-hi s'hi queda i llisca una mica
+                Vector3 lp = transform.localPosition;
+                if (lp.y < crashHeight)
+                {
+                    lp.y = crashHeight;
+                    transform.localPosition = lp;
+                    fall = new Vector3(fall.x * 0.5f, 0f, 0f);
+                }
                 model.Rotate(0f, 0f, 540f * Time.deltaTime, Space.Self);
                 if (t >= nextPuff)
                 {
