@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 491811572422652746}
   - component: {fileID: 4733348874671895075}
   - component: {fileID: 4341365972244066935}
+  - component: {fileID: 727732022247282606}
   m_Layer: 0
   m_Name: Building
   m_TagString: Untagged
@@ -127,3 +128,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Combat.ContactDamage
   damage: 20
   dieOnContact: 0
+--- !u!114 &727732022247282606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8752783219751806035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b96af36546fea049bb50ebf92ae02e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Level.BuildingVisual
+  models:
+  - {fileID: 919132149155446097, guid: 4783f0e88ca7b0046807a0c450a8ec78, type: 3}
+  - {fileID: 919132149155446097, guid: 7839b508a764b8f45b956d016f0555ac, type: 3}
+  - {fileID: 919132149155446097, guid: 9e907406467489a4a8da478050d36907, type: 3}
+  - {fileID: 919132149155446097, guid: 39e880204d81e4046963c0430f4a5e21, type: 3}
+  - {fileID: 919132149155446097, guid: ef78bb049ea39864cad8285e89370a7b, type: 3}
+  - {fileID: 919132149155446097, guid: c724b53646f2b024883b980e16a0db67, type: 3}
+  - {fileID: 919132149155446097, guid: 6805614f8ec51cf4ead494199b8e1c04, type: 3}
+  - {fileID: 919132149155446097, guid: 4d9d7cea917b74946891f86837d6a5da, type: 3}
+  - {fileID: 919132149155446097, guid: fb9bca340cfcdf944abcf7f417e302b1, type: 3}
+  - {fileID: 919132149155446097, guid: 1e6390ad4193c2645ae0659534acf19a, type: 3}
+  - {fileID: 919132149155446097, guid: 6d244e7119c16fb4eab547de3338e47d, type: 3}
+  - {fileID: 919132149155446097, guid: a63620861109e4c4ca1d9d7ec832556c, type: 3}
+  - {fileID: 919132149155446097, guid: 642e2d29b8355a04c9c6015483e9e847, type: 3}
+  - {fileID: 919132149155446097, guid: bf7a2a7fad278e14996988997f6a79c0, type: 3}
+  - {fileID: 919132149155446097, guid: 067a6969cee92bc40ab6edad59b850d2, type: 3}
+  - {fileID: 919132149155446097, guid: 8855e54aa346d6d4492cc106785a01cf, type: 3}
+  - {fileID: 919132149155446097, guid: 1d730de87e60c5d4bba903a9aa0a79d8, type: 3}
+  - {fileID: 919132149155446097, guid: 8b6750046656a4b4ab7887f0dbc69d31, type: 3}
+  - {fileID: 919132149155446097, guid: 719d770fbf9d17842996d15321bb355f, type: 3}
+  farModels:
+  - {fileID: 919132149155446097, guid: d154996c6c478ef4397ab174c45aa814, type: 3}
+  - {fileID: 919132149155446097, guid: 5a5bea9fbeb8716488a7084163bcf913, type: 3}
+  - {fileID: 919132149155446097, guid: 441e7344e19657445b861f63c0e8afc6, type: 3}
+  - {fileID: 919132149155446097, guid: eb869a3f3673154439e48620dae90f0f, type: 3}
+  - {fileID: 919132149155446097, guid: 6f3c80c276d3aa241b25aba075f726e1, type: 3}
+  - {fileID: 919132149155446097, guid: 04808b2660380e64d9cc5df4f347d157, type: 3}
+  - {fileID: 919132149155446097, guid: 53750d7641ee8fe4680e32ed3717faed, type: 3}
+  - {fileID: 919132149155446097, guid: 5d61e7ce4ad6f7341b40e6f8a99b15c0, type: 3}
+  - {fileID: 919132149155446097, guid: d801dcd8db2ffde4dbd702cc3f34b476, type: 3}
+  - {fileID: 919132149155446097, guid: c62447b591fb59c4e864217d0d47558a, type: 3}
+  - {fileID: 919132149155446097, guid: b03ca80efb86c8d4fb1750f2e38ca520, type: 3}
+  - {fileID: 919132149155446097, guid: 17236cba494b3f24ca9939f1324f421d, type: 3}
+  - {fileID: 919132149155446097, guid: 3b6b368e14d28914b884e043def5b2c5, type: 3}
+  - {fileID: 919132149155446097, guid: 07dcb5e4f475ed14d83e51530cb5ca63, type: 3}
+  - {fileID: 919132149155446097, guid: 9df8cb3c80af37b47b2469a7026fef8e, type: 3}
+  - {fileID: 919132149155446097, guid: d0d01a2393509014daaae0209767d0a1, type: 3}
+  materials:
+  - {fileID: 2100000, guid: da42af0d0ba4f97459c0b46bea7adb29, type: 2}
+  - {fileID: 2100000, guid: 482ff49f826c5444bb510ea57c6ae0ff, type: 2}
+  - {fileID: 2100000, guid: d131e1279f6ab7f40b9bcbac5ffda287, type: 2}
+  farX: 16
+  aspectTolerance: 0.3

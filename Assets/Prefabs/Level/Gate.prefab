@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7421132345834480675}
   - component: {fileID: 1268847055847228269}
   - component: {fileID: 4117948584662228560}
+  - component: {fileID: 7392219175907599651}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -112,6 +113,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7392219175907599651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2267581251153828851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80388cc892ed1a49b2cd7d2fe55ba1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Level.AutoTiling
+  mode: 0
+  tileSize: 4
 --- !u!1 &2590710520836377042
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,6 +139,7 @@ GameObject:
   - component: {fileID: 8048794366396089513}
   - component: {fileID: 4836729545801421476}
   - component: {fileID: 2529679782348534685}
+  - component: {fileID: 627512315085055480}
   m_Layer: 0
   m_Name: Left
   m_TagString: Untagged
@@ -224,6 +240,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &627512315085055480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2590710520836377042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80388cc892ed1a49b2cd7d2fe55ba1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Level.AutoTiling
+  mode: 0
+  tileSize: 4
 --- !u!1 &5323402197575813618
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,6 +266,7 @@ GameObject:
   - component: {fileID: 3452272221574690461}
   - component: {fileID: 5544766057264487474}
   - component: {fileID: 7862925899860768466}
+  - component: {fileID: 7775163663424973772}
   m_Layer: 0
   m_Name: Right
   m_TagString: Untagged
@@ -336,6 +367,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7775163663424973772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5323402197575813618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80388cc892ed1a49b2cd7d2fe55ba1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Level.AutoTiling
+  mode: 0
+  tileSize: 4
 --- !u!1 &5693853154700090272
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,6 +393,7 @@ GameObject:
   - component: {fileID: 8598460593862341835}
   - component: {fileID: 7271019227528980827}
   - component: {fileID: 3075640183006988865}
+  - component: {fileID: 2091504882948717307}
   m_Layer: 0
   m_Name: Bottom
   m_TagString: Untagged
@@ -448,6 +494,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2091504882948717307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5693853154700090272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80388cc892ed1a49b2cd7d2fe55ba1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Level.AutoTiling
+  mode: 0
+  tileSize: 4
 --- !u!1 &6172085536249324074
 GameObject:
   m_ObjectHideFlags: 0
