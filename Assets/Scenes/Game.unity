@@ -514,8 +514,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5b76bed01454d68ab5008518b4ed835, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RailShooter.Core.AudioManager
-  music: {fileID: 8300000, guid: e3418e5d450dc0d4ca2572bd648eb4ba, type: 3}
+  music: {fileID: 8300000, guid: e4df7ff075cbaed42b847685853511a4, type: 3}
   musicVolume: 0.45
+  bossMusic: {fileID: 8300000, guid: 6058dfd2d4909934fb059cf232db84ff, type: 3}
+  bossMusicVolume: 0.3
+  crossfadeTime: 1.5
   sounds:
   - id: 0
     clip: {fileID: 8300000, guid: cf7311f42b2f7902eabe92dc99aa876d, type: 3}
