@@ -12,7 +12,12 @@ namespace RailShooter.Level
 
         public static RailController Instance { get; private set; }
 
-        public float Speed => speed;
+        /// <summary>Velocitat d'avanç. Es pot canviar en temps d'execució (p. ex. per frenar als crèdits).</summary>
+        public float Speed
+        {
+            get => speed;
+            set => speed = Mathf.Max(0f, value);
+        }
         public float Z => transform.position.z;
         public Vector3 Velocity => Vector3.forward * speed;
 

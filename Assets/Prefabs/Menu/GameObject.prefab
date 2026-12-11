@@ -708,8 +708,8 @@ MonoBehaviour:
     prefab: {fileID: 919132149155446097, guid: 3a223a8abd094d99b8f1e71abcee3206, type: 3}
   - caracter: 89
     prefab: {fileID: 919132149155446097, guid: 4f0d410317c8f9782b53acfe1398b3fa, type: 3}
-  - caracter: 69
-    prefab: {fileID: 919132149155446097, guid: dee1d6540cf2a5bc3ac5695292ad643b, type: 3}
+  - caracter: 90
+    prefab: {fileID: 919132149155446097, guid: dee1d6540cf2a5bc3ac5905292ad643b, type: 3}
 --- !u!1 &1952861234999543349
 GameObject:
   m_ObjectHideFlags: 0
